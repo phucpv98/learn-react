@@ -1,0 +1,41 @@
+=== Hook ===
+- useState
+- useEffect
+- useLayoutEffect
+- useRef
+- useCallback
+- useMemo
+- useReducer
+- useContext
+- useImperativeHandle
+- useDebugValue
+
+=> Hooks : chỉ dùng cho function component - không dùng với class component.
+
+// Chưa dùng Hooks -> chỉ là UI Component
+function Component() {
+    return <>...</>
+}
+
+// Sử dụng Hooks, hỗ trợ thêm nhiều tính năng
+function Component() {
+    ...
+    return <>Hooks</>
+}
+
+Gen Component: npx generate-react-cli component NameComponent
+
+= useState =    Trạng thái của dữ liệu
+    - Đơn giản hoá quá trình khi dữ liệu thay đổi -> dẫn đến trạng thái thay đổi.
+    (redern lại dữ liệu)
+    - useState: nhận giá trị khởi tạo -> trả về 2 đối số [state, setState]
+    +) giá trị hiện tại : state
+    +) hàm thay đổi giá trị state : setState
+
+    *) Lưu ý:
+        +) Component sẽ được render lại sau khi 'setState'
+        +) Initial state chỉ dùng cho lần đầu
+        +) Khi giá trị khởi tạo là 1 callback:
+            - không lấy cái hàm làm Initial State
+            - chỉ lấy giá trị được return ban đầu - làm initial state.
+            - Hay áp dụng khi tính toán giá trị khởi tạo.
